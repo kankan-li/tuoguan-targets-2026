@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>托管营销靶点速查 · 2026版</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue: #007AFF;
+  --blue-dark: #0062CC;
+  --blue-bg: #EBF5FF;
+  --gray: #8E8E93;
+  --gray-light: #C7C7CC;
+  --bg: #F2F2F7;
+  --card: #FFFFFF;
+  --text: #1C1C1E;
+  --text-secondary: #6D6D72;
+  --separator: #E5E5EA;
+  --green: #34C759;
+  --radius-sm: 12px;
+  --radius: 16px;
+  --radius-lg: 20px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Frosted glass header */
+.header {
+  background: rgba(255,255,255,0.78);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-bottom: 0.5px solid rgba(0,0,0,0.08);
+  padding: 14px 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header h1 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--text);
+}
+.header .sub {
+  font-size: 11px;
+  color: var(--gray);
+  margin-top: 1px;
+  letter-spacing: -0.1px;
+}
+
+/* Progress pills */
+.progress {
+  display: flex;
+  padding: 14px 20px;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: var(--card);
+  border-bottom: 0.5px solid var(--separator);
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+.progress .step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--gray-light);
+  font-weight: 500;
+  letter-spacing: -0.1px;
+}
+.progress .step .num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600;
+  background: #E5E5EA; color: #8E8E93;
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.progress .step.active { color: var(--text); font-weight: 600; }
+.progress .step.active .num { background: var(--blue); color: #fff; }
+.progress .step.done { color: var(--green); }
+.progress .step.done .num { background: var(--green); color: #fff; }
+.progress .line {
+  width: 32px; height: 1.5px; background: #E5E5EA; margin: 0 6px; border-radius: 2px;
+  transition: background 0.3s;
+}
+
+/* Main container */
+.container { max-width: 480px; margin: 0 auto; padding: 20px 16px 48px; }
+
+/* Section header */
+.sec-title {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
+  margin: 20px 0 14px 4px;
+}
+
+/* Cards grid */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid.col3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 14px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.card:active { transform: scale(0.965); background: #F9F9FB; }
+.card.selected {
+  box-shadow: 0 0 0 2.5px var(--blue), 0 4px 14px rgba(0,122,255,0.15);
+  background: var(--blue-bg);
+}
+
+.card .icon { width: 44px; height: 44px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; border-radius: 13px; }
+.card .icon svg { width: 24px; height: 24px; display: block; }
+.card .label {
+  font-size: 15px; font-weight: 600; color: var(--text);
+  letter-spacing: -0.2px; line-height: 1.25;
+}
+.card .count {
+  font-size: 12px; color: var(--blue); margin-top: 6px;
+  background: var(--blue-bg); display: inline-block;
+  padding: 3px 10px; border-radius: 20px; font-weight: 500;
+}
+.card .dept {
+  font-size: 11px; color: var(--text-secondary); margin-top: 4px;
+  letter-spacing: -0.1px;
+}
+
+/* Result badge */
+.result-badge {
+  text-align: center; font-size: 14px; color: var(--text-secondary);
+  margin: 6px 0 0; padding: 10px 16px;
+  background: var(--card); border-radius: var(--radius-sm);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  letter-spacing: -0.1px;
+}
+
+/* Target list */
+.target-list { display: flex; flex-direction: column; gap: 10px; }
+.target-item {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  -webkit-tap-highlight-color: transparent;
+}
+.target-item.expanded {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.target-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 18px;
+}
+.target-num {
+  font-size: 13px; font-weight: 600; color: var(--blue);
+  min-width: 32px; height: 32px; border-radius: 8px;
+  background: var(--blue-bg);
+  display: flex; align-items: center; justify-content: center;
+}
+.target-kw {
+  flex: 1; font-size: 15px; font-weight: 500; color: var(--text);
+  line-height: 1.35; letter-spacing: -0.2px;
+}
+.target-arrow {
+  font-size: 11px; color: var(--gray-light);
+  transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.target-item.expanded .target-arrow {
+  transform: rotate(180deg); color: var(--blue);
+}
+
+.target-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), padding 0.4s;
+}
+.target-item.expanded .target-body {
+  max-height: 2000px;
+  padding: 0 18px 18px;
+}
+.target-body-inner {
+  border-top: 0.5px solid var(--separator);
+  padding-top: 14px;
+}
+.dtext { font-size: 13px; color: var(--text-secondary); line-height: 1.7; letter-spacing: -0.1px; }
+.dtext b { color: var(--text); font-weight: 600; }
+
+/* Search */
+.search-wrap {
+  margin-bottom: 14px;
+  position: relative;
+}
+.search-wrap .search-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; pointer-events: none;
+}
+.search-wrap .search-icon svg { width: 16px; height: 16px; display: block; }
+.search-wrap input {
+  width: 100%; padding: 12px 14px 12px 38px;
+  border: none; border-radius: var(--radius-sm);
+  font-size: 15px; background: #E5E5EA; color: var(--text);
+  outline: none; letter-spacing: -0.2px;
+  transition: background 0.2s;
+}
+.search-wrap input:focus { background: #DCDCE0; }
+.search-wrap input::placeholder { color: var(--gray); }
+
+/* Bottom nav */
+.bottom-nav { display: flex; gap: 12px; margin-top: 28px; }
+.btn {
+  flex: 1; padding: 14px; border-radius: var(--radius);
+  font-size: 15px; font-weight: 600; text-align: center;
+  cursor: pointer; border: none; letter-spacing: -0.2px;
+  transition: all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-back {
+  background: var(--card); color: var(--blue);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.btn-home { background: var(--blue); color: #fff; }
+.btn:active { transform: scale(0.965); opacity: 0.85; }
+
+/* Empty state */
+.empty {
+  text-align: center; padding: 48px 20px;
+  color: var(--gray); font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 380px) {
+  .card { padding: 14px 10px 12px; }
+  .card .label { font-size: 13px; }
+  .grid { gap: 8px; }
+  .grid.col3 { gap: 6px; }
+  .sec-title { font-size: 19px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>托管营销靶点速查</h1>
+  <div class="sub">总行资产托管部 · 2026版 · 七大行业 62 项靶点</div>
+</div>
+
+<div class="progress" id="progress">
+  <div class="step active" id="step1"><span class="num">1</span>机构</div>
+  <div class="line"></div>
+  <div class="step" id="step2"><span class="num">2</span>部门</div>
+  <div class="line"></div>
+  <div class="step" id="step3"><span class="num">3</span>靶点</div>
+</div>
+
+<div class="container" id="main"></div>
+
+<script>
+const DATA = [
+  { id:"01", inst:"理财公司", dept:"市场部/渠道部", kw:"行内托管+财富联动代销", full:"<b>业务逻辑</b><br>理财公司核心诉求是做大代销保有规模。协调行内销售资源，帮助理财公司做大我行代销保有量，换回至少1:1的托管反哺。<br><br><b>我行价值</b><br>帮助理财公司做大我行理财代销保有量。<br><br><b>我方优势</b><br>①推动产品准入上架，牵头协调行内资源；②总分行两级销售激励活动（切分托管规模和中收、发放奖励）；③协同推进一线销售，开展产品路演、培训赋能。<br><br><b>案例</b><br>开门红「千万中收大作战」助力浦银理财代销保有量提升230亿元，换回理财+委外合计300亿元托管规模。" },
+  { id:"02", inst:"理财公司", dept:"市场部/渠道部", kw:"大单品定制+城农商拓展", full:"<b>业务逻辑</b><br>向理财公司定制+托管产品，打造专属理财品牌，长期稳定销售；同步推广至合作城农商行，共同拓展代销渠道。<br><br><b>我行价值</b><br>我行长期主销确保保有规模，同时推广至城农商行协助理财拓展代销渠道。<br><br><b>我方优势</b><br>①定制1-2只非打榜策略、长期高静态收益理财（1M以内短持固收为主，最长不超6M）；②开展激励活动完成前期孵化；③联合拓展150+城农商行渠道。" },
+  { id:"03", inst:"理财公司", dept:"市场部/渠道部", kw:"行内共管理财+推荐非标资产+代销", full:"<b>业务逻辑</b><br>向理财公司推荐非标资产→理财形成公募/私募产品→我行独家定制代销。资产和资金两端都由我行解决，深度绑定合作。<br><br><b>我行价值</b><br>帮助理财公司拓展渠道销售、做大保有规模。<br><br><b>我方优势</b><br>①解决资产和资金两端需求（深耕北上深、浙江、江苏区域，一手掌握平台公司融资需求）；②采用独立授信模式；③全行销售确保规模（AUM近1.3万亿，理财保有量超6000亿）。<br><br><b>案例</b><br>无锡分行与华夏理财开展共管理财，落地7只，规模34亿元。" },
+  { id:"04", inst:"理财公司", dept:"市场部/渠道部", kw:"城农商行共管理财合作方案", full:"<b>业务逻辑</b><br>城农商行自营理财受监管压降，仍有存量客户维护需求。撮合城农商行、理财公司共同挖掘底层资产、匹配准入范围，形成定制理财后由城农商代销、我行托管。<br><br><b>我行价值</b><br>帮助理财公司拓展城农商行代销渠道。<br><br><b>我方优势</b><br>①撮合150家城农商行匹配需求；②解决资产和资金两端需求；③以共管理财为敲门砖拓展纯代销合作。<br><br><b>案例</b><br>撮合威海银行与渝农商理财开展共管理财，落地规模120亿元。" },
+  { id:"05", inst:"理财公司", dept:"市场部/投资团队", kw:"账户利率组合方案→委外专户托管", full:"<b>业务逻辑</b><br>利率下行背景下理财公司缺乏高收益资产，提供灵活的账户利率组合方案，落地委外专户托管。<br><br><b>我行价值</b><br>提供短期利率支持、高低账户利率搭配方案为理财产品提高收益率。<br><br><b>我方优势</b><br>①短期利率支持（新发产品成立初期提供两周内较高账户利率）；②高低户灵活搭配（高户收益增厚打榜，低户按比例调节）；③成熟落地经验（理财、专户端均可应用）。<br><br><b>案例</b><br>为浦银理财提供高低账户利率组合方案，高低户合计突破100亿元，带动总体接近1000亿托管规模。" },
+  { id:"06", inst:"理财公司", dept:"投资团队", kw:"中债资信估值方案→委外专户托管", full:"<b>业务逻辑</b><br>中债资信估值方案能对部分债券品种实现净值平滑，稳定理财产品净值波动。推荐该方案落地委外专户托管。<br><br><b>我行价值</b><br>输出中债资信估值方案，推荐中债资信和有实操经验的管理人。<br><br><b>我方优势</b><br>①中债资信属交易商协会下属机构，有人民银行官方背书，监管风险低；②对信用债尤其是PPN、私募债等公允价格更合理、波动更小；③成熟方案（多家城农商行已落地，理财公司正在考虑）。<br><br><b>案例</b><br>向华夏理财、浦银理财、宁银理财推荐中债资信估值方案，客户计划先设立中债资信估值委外专户。" },
+  { id:"07", inst:"理财公司", dept:"投资团队", kw:"货币增强方案→委外专户托管", full:"<b>业务逻辑</b><br>推荐货币增强方案，理财产品通过SPV专户在基金销售平台购买货币基金，借助在途资金清算时间差创造资金沉淀和利息，实现收益再增强（额外20-30BP）。<br><br><b>我行价值</b><br>输出货币增强方案，推荐第三方基销平台和有实操经验的合作机构。<br><br><b>我方优势</b><br>①额外20-30BP收益增厚；②2.0模式成熟（招银、兴银、信银等普遍使用）；③可推荐基金销售平台、SPV管理人、支付公司等资源。<br><br><b>案例</b><br>联动西南证券向渝农商理财推荐货币增强模式，业务已落地。" },
+  { id:"08", inst:"理财公司", dept:"投资团队", kw:"营销客户投资我行托管公募债基", full:"<b>业务逻辑</b><br>关注理财公司新增公募投资及结构性调整机会，营销客户投资我行托管的存量及新发公募债基。<br><br><b>我行价值</b><br>提供优质公募债基产品，联动资金营运中心、宁银理财首发销售。<br><br><b>我方优势</b><br>①账户利率支持增厚收益；②头部管理人全覆盖，策略丰富；③我行承销优质债券优先认购机会。" },
+
+  { id:"09", inst:"城农商行", dept:"财富部/资管部", kw:"推动宁银理财准入上架和销售上量", full:"<b>业务逻辑</b><br>推动城农商行准入并代销宁银理财，获得该行代销宁银理财所产生的托管规模和收入切分。<br><br><b>我行价值</b><br>帮助城农商行丰富理财代销产品货架，引入优势产品补位自营理财压降。<br><br><b>我方优势</b><br>①宁银理财规模近7000亿元，合作91家代销渠道，代销规模超2200亿；②投研能力全面（衍生品、外汇、QDII全牌照）；③产品达标率接近100%；④一站式营销支持。<br><br><b>案例</b><br>台州银行、桂林银行等代销宁银理财规模已近百亿。" },
+  { id:"10", inst:"城农商行", dept:"财富部/资管部", kw:"拼单代销我行托管和主销产品", full:"<b>业务逻辑</b><br>营销城农商行共同代销我行托管和主销的理财、公募基金、商业养老金等资管产品，做大托管规模。<br><br><b>我行价值</b><br>帮助城农商行丰富代销产品货架，引入优质资源性产品。<br><br><b>我方优势</b><br>①争取资源产品（理财:华夏固收纯债、广银幸福添利；公募:广发恒悦债券、安信中证500指增；商养:国寿安心禄享）；②共享财富管理经验；③易代销系统赋能全生命周期管理。<br><br><b>案例</b><br>哈尔滨银行已落地理财、公募拼单代销；东莞银行准备签署总对总合作协议。" },
+  { id:"11", inst:"城农商行", dept:"财富部/资管部", kw:"营销银行定制并主销的资管产品托管", full:"<b>业务逻辑</b><br>城农商行定制各类资管产品销售，由于是定制，对托管有话语权，可争取托管至我行。<br><br><b>我行价值</b><br>专业托管服务和强大科技支持。<br><br><b>我方优势</b><br>①推荐江浙区域城投非标资产及优秀信托机构；②推荐优质管理人和投顾策略（量化/打新/Reits等固收+）；③易代销系统赋能。<br><br><b>案例</b><br>联合外贸信托为上海农商行设计TOF类产品，落地上下两层托管，巅峰期规模超40亿元。" },
+  { id:"12", inst:"城农商行", dept:"财富部/资管部", kw:"推荐我行托管货币基金上架销售", full:"<b>业务逻辑</b><br>了解客户「宝宝类」快赎产品需求，营销我行托管的两只货币基金上架，带动托管规模。<br><br><b>我行价值</b><br>提供高收益货基产品。<br><br><b>我方优势</b><br>①招商招益宝（规模242亿）和金元顺安金元宝（规模91亿），七日年化约1.4%；②提供产品设计、系统搭建、快赎服务机制技术支持。" },
+  { id:"13", inst:"城农商行", dept:"财富部/资管部", kw:"输出和路演「易代销」系统", full:"<b>业务逻辑</b><br>城农商行财富转型普遍缺少代销产品管理工具。易代销系统专门为城农商行提供财富代销产品全生命周期管理，成为财富业务托管营销抓手。<br><br><b>我行价值</b><br>业内首家推出财富业务管理系统的托管行，实现全流程精细化管理。<br><br><b>我方优势</b><br>①全市场产品筛选（整合恒生、普益外部数据+托管底层数据）；②业绩实时跟踪；③风险监控（回撤异常、不达基准、破净、巨额申赎自动提醒）。<br><br><b>案例</b><br>宁波银行财富部及多家城农商行已开通使用。" },
+  { id:"14", inst:"城农商行", dept:"财富部/投行部", kw:"推荐城投非标资产→代销信托托管", full:"<b>业务逻辑</b><br>非标信托是城农商行吸引新客的热销产品。推荐城投非标资产包装成信托代销，落地代销信托托管。<br><br><b>我行价值</b><br>推荐经营区域内城投非标资产（安全性高、市场认可度好）。<br><br><b>我方优势</b><br>①深耕北上深、浙江、江苏区域，掌握平台公司融资需求和价格预期；②撮合优质信托管理机构（非标信托存续规模超500亿）；③分享交流非标信托代销机制（准入制度、资产授信、系统搭建等）。<br><br><b>案例</b><br>为江南农商行推荐规模已到上限或不准入的非标资产，由其代销我行托管。" },
+  { id:"15", inst:"城农商行", dept:"个贷部/信用卡中心", kw:"不良资产柔性划款方案", full:"<b>业务逻辑</b><br>城农商行不良率快速攀升，通过不良资产柔性还款方案解决逾期客户失联、传统电催效果差投诉多等问题。设立专项服务信托，链接蚂蚁、京东等科技平台精准触达失联债务人。<br><br><b>我行价值</b><br>输出前沿不良资产处置方案，推荐有实操经验的合作机构。<br><br><b>我方优势</b><br>①推荐柔性还款运作模式（互联网渠道+差异化激励策略）；②信托载体合规优势（一次性链接多家平台、信息隔离）；③催收效果显著（提升回款率10-20%，几乎零投诉）；④无额外成本（按效果付费，前端激励由平台或信托垫付）。" },
+  { id:"16", inst:"城农商行", dept:"资管部", kw:"营销自营理财新发产品托管", full:"<b>业务逻辑</b><br>农商行和部分规模较大城商行维持自营理财规模，有新发系列或结构性调整机会，可营销落地托管。<br><br><b>我行价值</b><br>提供成熟、高效、自动化的全流程理财托管服务。<br><br><b>我方优势</b><br>①服务经验丰富（落地20家理财公司和150家城农商行理财托管，市场占有率近30%第一）；②总行集中清算和估值，专属服务团队；③易托管系统行业第一个全线上全流程平台，自动化程度最领先。<br><br><b>案例</b><br>东莞银行、东莞农商行新发产品系列托管我行，投向涵盖固收+、权益、结构化等。" },
+  { id:"17", inst:"城农商行", dept:"资管部", kw:"中债资信估值方案→委外专户托管", full:"<b>业务逻辑</b><br>城农商行自营理财对净值平滑有强烈诉求。推荐中债资信估值方案，落地委外专户托管。<br><br><b>我行价值</b><br>输出中债资信估值方案，解决自营理财净值波动痛点。<br><br><b>我方优势</b><br>①中债资信属交易商协会下属机构，人民银行官方背书；②对信用债尤其是PPN、私募债等公允价格更合理、波动更小；③成熟方案（稠州、杭联合等已落地）。<br><br><b>案例</b><br>稠州银行、杭州联合银行、哈尔滨银行新设中债资信估值委外专户，业务均已落地且效果良好。" },
+  { id:"18", inst:"城农商行", dept:"资管部", kw:"货币增强方案→委外专户托管", full:"<b>业务逻辑</b><br>推荐货币增强方案提升自营理财产品收益率（额外20-30BP），落地专户托管。<br><br><b>我行价值</b><br>输出货币增强方案，推荐第三方基销平台和实操机构。<br><br><b>我方优势</b><br>①额外20-30BP收益增厚；②2.0模式成熟；③可推荐多方机构资源。<br><br><b>案例</b><br>联动券商资管向青岛农商行推荐货币增强模式，已通过专户落地。" },
+  { id:"19", inst:"城农商行", dept:"金市部", kw:"营销自营资金投资专户托管", full:"<b>业务逻辑</b><br>城农商行自营资金SPV额度虽受限，仍有新增委外专户投资及结构性调整机会，持续关注争取托管落地。<br><br><b>我行价值</b><br>推荐优势管理人，输出成熟业务方案。<br><br><b>我方优势</b><br>①成熟方案（320+银行客户委外托管经验，可推荐净值平滑、公募基金、境外QD等方案）；②可推荐优质管理人（350+管理人覆盖，含汇添富、兴全、易方达、广发、国泰君安等）；③易托管系统穿透管理。<br><br><b>案例</b><br>与郑州银行金市部合作，落地各类委外专户超20笔，高峰期规模超150亿元。" },
+  { id:"20", inst:"城农商行", dept:"金市部", kw:"营销客户投资我行托管公募债基", full:"<b>业务逻辑</b><br>关注城农商行自营资金新增公募投资及结构性调整机会，营销投资我行托管公募债基。<br><br><b>我行价值</b><br>提供优质公募债基产品。<br><br><b>我方优势</b><br>①账户利率支持增厚收益；②头部管理人全覆盖策略丰富；③我行承销优质债券优先认购机会。<br><br><b>案例</b><br>定制嘉实纯债基金吸引吉林银行、贵阳银行、大连银行等多家金市共同投资。" },
+  { id:"21", inst:"城农商行", dept:"公司部", kw:"产业基金合作方案→落地托管", full:"<b>业务逻辑</b><br>各地政府布局产业基金刺激经济，城农商行希望落地产业基金监管户带动存款，但无托管牌照无法参与投标。联合合作投标。<br><br><b>我行价值</b><br>联合城农商行共同投标营销落地产业基金，通过现金管理账户引入一般性存款。<br><br><b>我方优势</b><br>①成熟服务方案（已与多家城农商行合作落地产业基金监管+托管）；②配合度高完成存款调节（最快当天回存做通知存款或大额存单）；③除北上深、江浙外无分支机构，无需担心客户流失。<br><br><b>案例</b><br>与威海银行、成都银行、青岛银行等合作产业基金托管，整体规模最高达200亿元。" },
+
+  { id:"22", inst:"基金公司", dept:"零售部", kw:"零售二级债基、低波FOF合作方案", full:"<b>业务逻辑</b><br>托管机构能否解决「基金首发成立」和「持续做大规模」两大问题。首发代销2-5亿帮助成立，业绩稳定后定期持营做大。<br><br><b>我行价值</b><br>依托财托联动基础，提供常态化销售支持。<br><br><b>我方优势</b><br>①确保产品首发成立（AUM超1.2万亿，基金保有量超1400亿，提前摸排锁定客群）；②绩优产品持营（APP专属界面+线下专项持营）；③行外渠道引流（易代销定向推荐给150家城农商行财富部）。<br><br><b>案例</b><br>落地JSCC基金3个月持有期FOF托管，首发代销超8亿，目前规模超10亿。<br><br><b>合作要素</b><br>非货排名前50基金公司为宜，引入机构额外奖励5-10%托管份额。" },
+  { id:"23", inst:"基金公司", dept:"零售部", kw:"时点规模提升合作方案", full:"<b>业务逻辑</b><br>基金公司季末/年末面临规模考核压力，通过「销售A换托管B」模式，销售基金公司指定产品换取新发产品托管合作。<br><br><b>我行价值</b><br>助力解决时点规模压力，提升规模排名。<br><br><b>我方优势</b><br>①基金销售能力强（AUM超1.2万亿，基金保有量超1400亿）；②合作模式灵活（可参与货币基金、同业存单指数基金、债券型基金销售；可换公募/专户托管或联合办会）；③动员速度快（最快2-3周落地）。<br><br><b>案例</b><br>HS基金2025年三、四季末，销售其同业存单指数基金换两只宽基指增产品托管。<br><br><b>合作要素</b><br>销售产品以货基、同业存单或债基等低风险产品为主。" },
+  { id:"24", inst:"基金公司", dept:"零售部", kw:"城农商行合作代销方案", full:"<b>业务逻辑</b><br>借助与150多家城农商行合作基础，牵头撮合把我行托管绩优产品推荐上架，做大托管规模同时帮基金公司开辟新代销渠道。<br><br><b>我行价值</b><br>依托易代销系统精准推送，帮基金公司快速拓展城农商代销渠道。<br><br><b>我方优势</b><br>①合作城农商行资源丰富（150+家覆盖全国多省）；②易代销系统解决代销产品管理难点。<br><br><b>案例</b><br>YNS向易方达定制债基，我行辅销1000万，基于合作关系指定我行托管。" },
+  { id:"25", inst:"基金公司", dept:"机构部", kw:"投托联动方案", full:"<b>业务逻辑</b><br>通过投托联动，提供短期拼单、陪跑资金支持，作为对价换取公募基金托管。<br><br><b>我行价值</b><br>帮助解决短期机构资金痛点，以投托联动换取托管资源。<br><br><b>我方优势</b><br>①资金和客户支持（行内自营资金短期支持，最快2-3周；企业/个人客户参与认购）；②拓展城农商自营渠道（联合走访）；③投托联动机制明确、对价灵活（已托管他行的拼单产品可换下一只公募托管资格）。<br><br><b>案例</b><br>2025年初ZH基金绿债指数基金首发，我行投资3亿元（为期一周不建仓），换一只发起式公募基金托管。" },
+  { id:"26", inst:"基金公司", dept:"机构部", kw:"时点规模提升合作方案（机构版）", full:"<b>业务逻辑</b><br>通过「销售A换托管B」模式，销售基金公司指定产品换新发产品托管合作。此外可协调行内自营资金提供短期支持（最快2-3周落地）。<br><br><b>我行价值</b><br>助力解决时点规模压力，提升规模排名。<br><br><b>我方优势</b><br>①基金销售能力强；②合作模式灵活（货基/同业存单/债基销售，换公募/专户托管或联合办会）；③动员速度快。<br><br><b>案例</b><br>HS基金2025年三、四季末销售同业存单指数基金换两只宽基指增产品托管。<br><br><b>合作要素</b><br>销售产品以货基、同业存单或债基等低风险产品为主。" },
+  { id:"27", inst:"基金公司", dept:"机构部", kw:"对公专户业务合作方案", full:"<b>业务逻辑</b><br>基金公司缺乏直接触达企业客户渠道。我行提供有资产配置需求的企业清单，基金公司负责专业投资管理，双方联合上门营销，落地专户托管。<br><br><b>我行价值</b><br>帮助解决企业客户获客难痛点。<br><br><b>我方优势</b><br>①企业客户资源丰富（700+上市公司、1000+优质民企）；②易托管委托人版统一数据归集；③专属一站式服务小组。<br><br><b>案例</b><br>GN集团战略合作，2025年8月至今落地8只专户超30亿，预计最终超百亿。" },
+  { id:"28", inst:"基金公司", dept:"互联网金融部", kw:"互联网权益产品合作方案", full:"<b>业务逻辑</b><br>互联网权益产品多采用发起式模式，银行一般仅需解决2000-5000万销量即可获得托管。匹配风险适配的客户获得真实稳定销量。<br><br><b>我行价值</b><br>帮助产品找到风险适配客户，获得真实稳定销量。<br><br><b>我方优势</b><br>①个人客户体量大（AUM超1.2万亿，私行客户近3万户）；②投资资金稳定（长期配置需求）；③托管服务高效（专岗法审，快速完成全流程）。<br><br><b>案例</b><br>落地ZY港股通医药混合型发起式基金，首发1000万，接入支付宝引流后规模突破20亿。<br><br><b>合作要素</b><br>发起式基金一般托管销量1000万-5000万。" },
+  { id:"29", inst:"基金公司", dept:"互联网金融部", kw:"互联网债券及固收+产品合作方案", full:"<b>业务逻辑</b><br>帮基金产品达到互联网平台（支付宝等）引流标准。提供产品首发、持营、账户利率支持等一整套服务。<br><br><b>我行价值</b><br>提供一整套服务方案，帮助产品达到互联网平台引流标准。<br><br><b>我方优势</b><br>①推荐官活动保障首发成立（托管费全部激励理财经理）；②6个月内持续持营稳定规模；③阶段性账户利率支持产品跑出业绩守好回撤。<br><br><b>案例</b><br>落地HTF稳利60天滚动持有债基，首发2亿，提供利率支持，半年后接入支付宝引流规模突破80亿。<br><br><b>合作要素</b><br>提供阶段性利率支持，具体咨询总分行托管部。" },
+  { id:"30", inst:"基金公司", dept:"互联网金融部", kw:"互联网专户产品合作方案", full:"<b>业务逻辑</b><br>协助基金公司解决成立资金不足、投资人户数不足、产品业绩缺乏保障问题，帮助达到互联网平台（如支付宝）上架要求。<br><br><b>我行价值</b><br>客户资金体量大，利率调整灵活，随时响应互联网专户产品诉求。<br><br><b>我方优势</b><br>①储备大量可短期帮忙的客户资金（保证1000万成立门槛+人行备案户数）；②高于同业10-15bp的托管账户利率。<br><br><b>案例</b><br>落地GZ资管汇富乐活系列（支付宝定制专户），企业资金帮助成立+提升利率，通过支付宝引流规模达50亿。<br><br><b>合作要素</b><br>提供阶段性利率支持，具体咨询总分行托管部。" },
+  { id:"31", inst:"基金公司", dept:"公募REITs部/结构化融资部", kw:"公募REITs业务合作方案", full:"<b>业务逻辑</b><br>公募REITs发行中配套提供项目融资+协调资金参与投资。提供投融资全流程专属服务。<br><br><b>我行价值</b><br>提供公募REITs项目投融资全流程专属服务方案。<br><br><b>我方优势</b><br>①全场景融资支持（战略配售+后续运营融资，低于同业利率）；②丰富投资资金（理财子+同业金融机构认购+个人渠道代销）；③深厚区域企业资源（服务对公企业超70万户）。<br><br><b>案例</b><br>落地HZW跨海大桥公募REITs项目，发行规模超80亿。" },
+  { id:"32", inst:"基金公司", dept:"券商部/ETF业务部", kw:"ETF基金三方合作方案", full:"<b>业务逻辑</b><br>ETF基金落地银行，券商协助代销场内ETF，托管银行支付券商代销成本（通过银行自营资金从券商机构通平台认申购公募基金，用管理费尾佣支付对价）。<br><br><b>我行价值</b><br>帮基金公司新增一个财富能力突出的场内ETF代销渠道。<br><br><b>我方优势</b><br>①合作6家头部券商（中信、中信建投、国泰海通、华泰、广发、国信）；②对价支付模式顺畅；③ETF基金品类开放（红利宽基、AI、机器人、半导体、商业航天等）；④推动场外链接在宁波银行APP上架。<br><br><b>案例</b><br>落地国泰基金港股通汽车产业主题ETF托管，场内ETF首发由中信建投代销。<br><br><b>合作要素</b><br>ETF成立需2亿，券结券商销5000万，其余1.5亿对价由托管行承担。" },
+
+  { id:"33", inst:"证券公司", dept:"资管部", kw:"个人专户业务合作方案", full:"<b>业务逻辑</b><br>帮证券公司解决首发代销和产品业绩缺乏保障问题，实现专户系列产品长期稳定运作。<br><br><b>我行价值</b><br>依托庞大私行客户渠道、灵活账户利率方案联合服务个人客户。<br><br><b>我方优势</b><br>①个人客户体量大（AUM超1.2万亿，私行近3万户）；②投资资金稳定（长期配置需求）；③高于同业10-15bp托管账户利率。<br><br><b>案例</b><br>落地ZXJT宁丰增强系列（私银代销固收+产品），系列规模达5亿。<br><br><b>合作要素</b><br>提供阶段性利率支持，具体咨询总分行托管部。" },
+  { id:"34", inst:"证券公司", dept:"资管部", kw:"对公专户业务合作方案", full:"<b>业务逻辑</b><br>证券公司缺乏直接触达企业客户渠道。我行提供企业清单，证券公司专业投资管理，联合上门营销落地专户托管。<br><br><b>我行价值</b><br>帮证券公司解决企业客户获客难痛点。<br><br><b>我方优势</b><br>①企业客户资源丰富（700+上市公司、1000+优质民企）；②易托管委托人版统一数据归集；③专属一站式服务。<br><br><b>案例</b><br>GN集团战略合作，2025年8月至今落地8只专户超30亿，预计最终超百亿。" },
+  { id:"35", inst:"证券公司", dept:"财富部", kw:"ETF基金三方合作方案（券商版）", full:"<b>业务逻辑</b><br>ETF基金落地银行，券商协助代销场内ETF拿交易量，托管银行支付券商代销成本。实现三方共赢。<br><br><b>我行价值</b><br>联合券商落地场内ETF，我行拿托管规模，券商拿交易量。<br><br><b>我方优势</b><br>①对价支付模式顺畅（管理费尾佣/三方存管/协助代销等）；②ETF品类开放；③推动场外链接在APP上架；④与易方达、华泰柏瑞、广发、国泰、富国等头部ETF部门合作关系好。<br><br><b>案例</b><br>落地国泰基金港股通汽车产业主题ETF托管，通过代销债基+三方存管+机构平台投资支付对价。<br><br><b>合作要素</b><br>ETF成立需2亿，券结券商销5000万，其余1.5亿对价由托管行承担。" },
+  { id:"36", inst:"证券公司", dept:"财富部", kw:"专户托管合作方案", full:"<b>业务逻辑</b><br>除产品代销外，通过储备客户资金和申请阶段性利率支持帮券商成立产品并做出业绩，实现互利共赢。<br><br><b>我行价值</b><br>帮券商迅速完成产品成立和备案，提升初期收益、降低发行成本。<br><br><b>我方优势</b><br>①个人客户AUM超1.2万亿、企业客户AUM超1.8万亿；②高于同业10-15bp托管账户利率；③对创新产品支持力度大（FOF、MOM等已部署最先进系统模块）。<br><br><b>案例</b><br>XB资管2025年下半年发行小集合产品约12只，通过帮忙资金+利率支持落地近15亿托管。" },
+  { id:"37", inst:"证券公司", dept:"经纪部", kw:"三方存管合作方案", full:"<b>业务逻辑</b><br>引导银行个人客户、企业客户及托管产品在指定证券公司开立证券资金账户，使券商获得交易手续费，换取券商代销产品的托管。<br><br><b>我行价值</b><br>帮助券商发展新客户、提升有效户。<br><br><b>我方优势</b><br>①庞大客群（个人AUM1.2万亿+企业AUM1.8万亿+托管CUM5.8万亿）；②领先系统水平和运营经验（合作券商近80家，签约账户超60万户，年交易量近2万亿）；③可联合举办客户活动促进开户与交易。<br><br><b>案例</b><br>与ZXJT证券上海分公司联合三方存管活动，新增超500户，换我行成功落地ETF托管。" },
+  { id:"38", inst:"证券公司", dept:"经纪部", kw:"结算交易量合作方案", full:"<b>业务逻辑</b><br>指定公募基金和私募基金在指定券商结算或租用指定券商交易单元交易，使券商获得交易手续费，换取券商代销产品的托管。<br><br><b>我行价值</b><br>帮助券商创造结算交易量收入。<br><br><b>我方优势</b><br>①较大托管产品体量（CUM超5.8万亿，投向二级市场超3万亿）；②丰富公募私募产品（公募代销保有超1000亿+私募代销超100亿+每年定制超20只）。<br><br><b>案例</b><br>协调托管公募基金在ZXJT证券上海分公司下单交易，换我行成功落地ETF托管。" },
+  { id:"39", inst:"证券公司", dept:"资产证券化部/结构化融资部", kw:"资产证券化业务合作方案", full:"<b>业务逻辑</b><br>帮证券公司挖掘ABS资产+解决项目投资资金问题。推荐ABS资产，撮合项目投资资金。<br><br><b>我行价值</b><br>推荐资产证券化资产，撮合项目投资资金。<br><br><b>我方优势</b><br>①深厚区域企业资源（服务对公企业超70万户）；②行内大量ABS需求（授信资产、子公司消金和租赁资产等，优先选择对我行有托管资源倾斜的券商）；③丰富投资资金（理财子+同业金融机构认购）。<br><br><b>案例</b><br>ZT十五局持有型不动产ABS，我行协调理财子认购帮助项目顺利发行，成功取得托管。" },
+
+  { id:"40", inst:"私募基金", dept:"政府部门或下属投资平台", kw:"产业基金服务方案", full:"<b>业务逻辑</b><br>产业基金选择托管行除看托管服务效率外，核心看全行资源整合能力（募、投、管、退全生命周期管理）。<br><br><b>我行价值</b><br>通过内部协同帮助产业基金实现募投管退全生命周期管理。<br><br><b>我方优势</b><br>①总行集中运营（标准统一、响应迅速、沟通专业）；②自主研发产业基金项目管理系统（250+客户线上化、数据化、智能化）；③产业基金赋能体系（找资金、找项目、找出路生态网络+设备之家、波波知了赋能被投企业）。<br><br><b>案例</b><br>全程辅导XX产业基金架构搭建，推荐管理机构，协助工商注册及基协备案，注册规模5亿，已完成对某光电投资。" },
+  { id:"41", inst:"私募基金", dept:"私募证券投资基金市场部", kw:"结算交易量合作方案（私募版）", full:"<b>业务逻辑</b><br>引导私募基金结算交易放到相应券商创造交易量，换取券商代销产品的托管。私募机构无需额外成本。<br><br><b>我行价值</b><br>为私募产品创造代销准入和上架机会。<br><br><b>我方优势</b><br>①私行能力强（私行客户2.89万户，AUM突破3500亿，可通过TOF模式上架产品）；②对接券商多（中信、中信建投、广发、华泰、国泰海通、国信等头部券商）。<br><br><b>合作要素</b><br>引导行内托管或非托管私募基金交易量投向合作券商，换取券商托管产品。" },
+
+  { id:"42", inst:"信托公司", dept:"财富业务部/区域分公司", kw:"钱包信托业务托管", full:"<b>业务逻辑</b><br>钱包信托账户实现闲置资金增值+随时出入金便利，不再回流银行账户，是信托公司财富拓客最有力抓手。全市场开创多单一模式钱包信托的托管银行。<br><br><b>我行价值</b><br>破解小额批量开户效率低、资金清算人工成本高、合规口径不明确等运营难题。<br><br><b>我方优势</b><br>①产品合规方案可落地（市场首单成熟实践，符合信托新三分类要求，不涉及资金募集、不设合格投资者门槛、不受200人限制）；②系统对接快速部署（1-2个月，不额外收费，全链路自动化对接含中信登）；③极速运营支撑海量业务（多级账户体系、批量开户、自动清算、高并发高稳定）。<br><br><b>案例</b><br>与GT信托落地行业首单全量跑通的钱包信托，累计上线4000+项目，日均资金沉淀超3亿，单日开户峰值500户。ZT信托、XM信托、CQ信托正在系统对接。<br><br><b>合作要素</b><br>账户利率最高1.3%，托管费率不低于万0.5。" },
+  { id:"43", inst:"信托公司", dept:"标品业务部/证券投资部", kw:"标品信托托管", full:"<b>业务逻辑</b><br>切入两类标品信托：①主动管理型（固收、TOF、FOF、权益等）；②通道类（理财子为委托人的净值化产品）。可对接理财子委托人和城农商行、券商等代销渠道。<br><br><b>我行价值</b><br>成熟运营方案解决开户、清算、估值等难点；撮合对接理财子委托人和代销渠道。<br><br><b>我方优势</b><br>①运营服务行业领先（易托管系统、系统直连、50+人估值团队早晚轮班T+0对账）；②撮合资源能力突出（宁银理财通道近千亿、百余家城农商行券商网络）。<br><br><b>案例</b><br>与GY信托、ZL信托等二十余家深度合作；联动宁银理财推介标品通道带动多单TOF及委外产品托管。" },
+  { id:"44", inst:"信托公司", dept:"标品部/运营部", kw:"标品外包（运营外包）", full:"<b>业务逻辑</b><br>标品净值化后交易频率高、估值复杂、系统投入大，运营人手严重不足。提供从份额登记到估值核算全链条外包服务。<br><br><b>我行价值</b><br>解决三大痛点：系统采购运维成本高、估值TA专业人手缺、运营响应跟不上。<br><br><b>我方优势</b><br>①首批资质经验丰富（2017年落地业内首单外包，服务100+客户，存续外包规模2400亿，信托超10家）；②系统顶配灵活外包（恒生TA+赢时胜估值+O32投资交易系统，模块化或全流程可选）；③数据回传合规放心（全量会计凭证回传，外包与托管严格隔离，第三方审计）。<br><br><b>案例</b><br>已与超15家信托公司合作标品外包，规模超500亿（重庆信托、昆仑信托、紫金信托、陆家嘴信托等）。" },
+  { id:"45", inst:"信托公司", dept:"财富业务部/家族办公室", kw:"个人财富管理信托托管", full:"<b>业务逻辑</b><br>个人财富管理信托是信托三分类后核心赛道，涵盖养老(30万)、家庭(100万)、其他财富管理(600万)、家族(1000万)信托。普遍采用TOT模式，重点营销底层产品托管（运作层T）或上下两层同营销。<br><br><b>我行价值</b><br>破解批量开户难、人工清算贵等运营难题，大幅降低后台运营成本与操作风险。<br><br><b>我方优势</b><br>①系统领先（易托管+系统直连+全链路打通，1-2月上线不额外收费）；②运营高效（法审1工作日反馈，开户当日可用，清算单笔平均10分钟，估值T+0对账单个项目1分钟）；③服务经验丰富（30+家信托公司，累计超2000笔，规模突破400亿）。<br><br><b>案例</b><br>与GD信托、BR信托、ZY信托、SH信托、HN信托等三十余家合作，累计落地超2000笔规模突破400亿。<br><br><b>合作要素</b><br>双层托管且募集层不估值费率≥万1，单独托管募集层且不估值费率≥万0.5。" },
+  { id:"46", inst:"信托公司", dept:"信托业务部门", kw:"信托非标业务托管", full:"<b>业务逻辑</b><br>信托非标部门以政信业务和通道业务为主。切入方式：帮信托推荐底层资产、提供代销渠道或撮合理财子投资，换取其他产品托管反哺。<br><br><b>我行价值</b><br>内部协同顺畅，帮信托推荐资产、找代销、撮合宁银理财投资。<br><br><b>我方优势</b><br>①资产推介能力强（精准推介江浙优质平台资产）；②代销渠道资源丰富（代销政信、消金、TOF、家族信托等，合作十余家信托，代销存续规模超500亿+百余家城农商行券商网络）；③理财子通道撮合强（宁银理财通过信托通道投放1500-2000亿，非标占700-800亿）。<br><br><b>案例</b><br>湖州分行向AJ信托撮合推荐多笔城投平台业务，带动落地托管10余亿。" },
+  { id:"47", inst:"信托公司", dept:"慈善办公室", kw:"慈善信托托管", full:"<b>业务逻辑</b><br>将有意向的高净值个人和优质企业客户推介给信托公司设立慈善信托，提供全流程托管服务。<br><br><b>我行价值</b><br>帮信托公司对接客户资源降低获客成本。<br><br><b>我方优势</b><br>①客户资源精准丰富（私行、公司金融、财富管理多线高净值客户）；②运营保障高效专业（法审1工作日内反馈、开户当日可用、清算单笔10分钟、估值T+0）；③易托管平台支持全线上账户查询和指令管理，可定制慈善信托年报模板。<br><br><b>案例</b><br>已与KL信托等多家慈善办公室建立紧密合作，成功撮合多单慈善信托落地。<br><br><b>合作要素</b><br>慈善信托免收托管费。" },
+  { id:"48", inst:"信托公司", dept:"服务信托部/财富部", kw:"法人财富信托托管", full:"<b>业务逻辑</b><br>存款自律机制后一般存款利率大幅下降，企业通过法人财富信托将活期资金以托管户形式趴账，突破自律机制限制，获得有竞争力同业存款利率（1.2%左右）。与信托共同开发有活钱管理需求的企业客户。<br><br><b>我行价值</b><br>提供高效托管运营，将信托纳入对公代销名单，共同开发区域企业客户。<br><br><b>我方优势</b><br>①运营服务能力领先（易托管系统+线上开户+电子划款+实时查询）；②客户撮合能力强（广泛企业客户网络）；③托管利率有竞争力（1.2%左右按季付息）。<br><br><b>案例</b><br>某省港口集团通过法人财富信托模式将数亿元活期资金存入我行托管户，收益从0.53%提升至1.15%左右，随用随取T+0到账。" },
+  { id:"49", inst:"信托公司", dept:"家办/财富部", kw:"债权信托托管", full:"<b>业务逻辑</b><br>企业主通过家族信托向自己控制的家族企业发放信托贷款，替代传统股东借款，解决税务预警问题并实现家企隔离。需要培训分支行团队并撮合高净值企业主客户。<br><br><b>我行价值</b><br>提供「分支行培训宣贯+客户撮合+托管服务」一站式方案。<br><br><b>我方优势</b><br>①运营服务行业领先（易托管系统+总行集中运营，全流程自动化）；②培训支持灵活（协调重点区域分支行组织专场培训，培养一线营销能力）。<br><br><b>案例</b><br>协助金华分行组织债权信托专场培训，会后两个月内落地3单总规模超1.2亿。<br><br><b>合作要素</b><br>标准对客报价费率0.32%/年，我行托管费率0.17%/年。" },
+  { id:"50", inst:"信托公司", dept:"资本市场部/证券业务部", kw:"资本市场业务托管", full:"<b>业务逻辑</b><br>信托参与资本市场业务（员工持股计划、大股东增持、可转债配套融资、投顾型阳光私募、TOF类证券投资、固收类等）。信托虽产品方案成熟但缺上市公司触达渠道，我行分支机构网络可补短板。<br><br><b>我行价值</b><br>协助信托精准对接上市公司实控人，配合完成方案落地及托管运营。<br><br><b>我方优势</b><br>①客户触达能力强（分支行覆盖北上深及江浙发达区域，可高频拜访市值30亿以上上市公司实控人）；②运营服务能力领先（易托管系统+总行集中运营）；③服务模式成熟（可联合设计1:1杠杆结构化产品、可交债信托、员工持股信托等）。<br><br><b>案例</b><br>协同某信托拜访3家市值50亿以上上市公司实控人，获2单大宗交易合作意向。" },
+  { id:"51", inst:"信托公司", dept:"集团业务部", kw:"产融信托托管", full:"<b>业务逻辑</b><br>央企控股信托公司大力发展产融结合信托（委托贷款、供应链金融、并表类REITs等）。提供「项目撮合+系统对接+联动营销+费率优惠」综合服务。<br><br><b>我行价值</b><br>为央企信托提供产融业务一站式方案：撮合优质项目、深度系统对接、联动营销结算代发、阶梯式费率优惠。<br><br><b>我方优势</b><br>①项目撮合能力强（总行协助撮合优质投行项目，覆盖江浙及北上深）；②运营服务能力领先（易托管+50+人估值团队+直连中债上清所中证登）；③联动营销服务全（转介绍集团产融控股平台及子公司，配套财资大管家、波波知了等）；④费率优惠灵活（阶梯式优惠，大额项目一事一议）。<br><br><b>案例</b><br>宁波地区支行协助某央企信托对接油气类非标项目，托管规模1亿，带动后续3单同类合作。" },
+  { id:"52", inst:"信托公司", dept:"特殊资产部门", kw:"破产重整信托托管", full:"<b>业务逻辑</b><br>破产重整信托涉及破产管理人、法院、信托公司、重整投资人等多方。切入方式：①高效托管运营；②撮合信托与重整投资人合作。<br><br><b>我行价值</b><br>提供高效托管运营，撮合对接重整投资人等资源。<br><br><b>我方优势</b><br>①运营服务能力领先（易托管+总行集中运营，支撑百亿级破产重整信托）；②资金撮合能力强（协助对接产业投资人和财务投资人，提供共益债配资、重整资金配资等）；③费率优惠灵活（具有竞争力费率，大额项目一事一议）。<br><br><b>案例</b><br>某企业破产项目托管规模10亿，收取固定费用2万元。" },
+  { id:"53", inst:"信托公司", dept:"固有业务部门", kw:"固有资金投资/管理的信托产品托管", full:"<b>业务逻辑</b><br>信托固有部门管理自有资金，除股权投资外还投资自身信托计划（对标品的流动性支持、对非标项目支持等）。切入点：①高效托管服务；②总对总合作（渠道资源换托管资源）。<br><br><b>我行价值</b><br>高效运营解决开户清算估值难点；从资产推介、代销渠道、理财子通道赋能业务增长。<br><br><b>我方优势</b><br>①运营服务能力领先（易托管+系统直连+50+人估值团队T+0对账）；②总对总合作三大赋能（资产推介-江浙优质平台资产；代销渠道-十余家信托代销存续500亿+百余家城农商券商网络；理财子通道-宁银理财通道1500-2000亿）。<br><br><b>案例</b><br>某信托固有部门流动性支持托管，以高效运营支撑+推介江浙资产助直销落地，实现托管与资源双向互换。" },
+  { id:"54", inst:"信托公司", dept:"普惠金融部/资产证券化部", kw:"撮合互联网平台信托相关业务", full:"<b>业务逻辑</b><br>互联网企业消费金融业务通过信托代销募集资金、发放消费贷款、承接消金资产、发行ABN等。很多信托无法进入头部互联网消金平台合作名单，我行通过消金账户服务、私行代销、理财及自营投资与头部平台建立良好关系，撮合双方合作落地信托保管。<br><br><b>我行价值</b><br>撮合信托与互联网平台合作，配套强大运营服务支持。<br><br><b>我方优势</b><br>①经验丰富（2017年起与网商银行、蚂蚁金服等合作，累计托管ABS、财产权信托等超3000亿）；②高效划款（7×24小时实时划款，系统级TPS支持100）；③运营保障机制完善（专属服务团队+双运营商保障+双中心双活架构）。<br><br><b>案例</b><br>与蚂蚁、腾讯、字节、美团、360等10+头部互金平台建立消金监管账户合作，落地规模超4500亿。" },
+
+  { id:"55", inst:"保险公司", dept:"银保渠道部/地方分公司", kw:"保险代销切入大账户托管", full:"<b>业务逻辑</b><br>保险资金托管账户是保险公司以公司名义开立的资金运用账户，可在多银行开立并长期存续。以保险产品代销合作换取保险大账户托管，按1:10以上要求反哺托管。<br><br><b>我行价值</b><br>负债端协助进入财富代销名单、倾斜销售资源；资产端推荐优质保债标的。<br><br><b>我方优势</b><br>①推动代销准入（机构准入+产品准入同步推进）；②定制服务模式；③综合服务（账户利率不低于市场价、上架重点代销目录、开通授信绿色通道、推荐优质保债项目）。<br><br><b>案例</b><br>已获多家保险公司大账户托管准入（阳光集团、大家集团、太平集团、人保集团等全国性；利安人寿、东吴人寿、国联人寿、国任财险等区域性）。" },
+  { id:"56", inst:"保险公司", dept:"当地分公司/集团客户部", kw:"团体险/产险切入大账户托管", full:"<b>业务逻辑</b><br>通过与保险公司当地分公司业务联动（推荐进入工会团险合作名单、开展抵押贷款和设备租赁财险合作），推动分行向总公司争取保险资金账户托管。<br><br><b>我行价值</b><br>与当地分公司达成战略合作，协助拓展团险、财险、年金等业务。<br><br><b>我方优势</b><br>①业务赋能（工会团险推荐、属地财险合作、私行保险金信托合作）；②服务定制（针对不同资金运用模式和资产组合设计服务流程）；③综合服务（含账户利率、保险销量、公司授信、撮合业务等）。<br><br><b>案例</b><br>已获阳光集团、太平集团、大家集团、人保集团等多家大账户托管准入。" },
+  { id:"57", inst:"保险公司", dept:"保险资管公司市场渠道部", kw:"公司财富代销争取保险资管产品反哺", full:"<b>业务逻辑</b><br>行内公司财富计划开展保险资管产品代销，保险资管积极开拓银行对公代销渠道。以代销准入换取反哺其他组合类、保债、保登ABS等业务托管，按1:1以上反哺。<br><br><b>我行价值</b><br>推荐客户进入公司代销产品库并代销，打造保险资管银行代销渠道样板。<br><br><b>我方优势</b><br>①推动代销准入（机构+产品同步推进）；②金融科技保障（100+人托管科技团队）；③综合服务（含账户利率、保险销量、公司授信、协助寻找高性价比存款资产拉高产品收益）。<br><br><b>案例</b><br>向永诚资产定制类货币保险资管产品收益约2.0%，预计销售100亿，永诚承诺新增产品全部托管我行，反哺托管规模预计200亿。" },
+  { id:"58", inst:"保险公司", dept:"市场渠道部/资产管理部", kw:"组合类保险资管产品", full:"<b>业务逻辑</b><br>保险公司账户资金投资三类模式：自主投资、委托专户、委外投资（组合类产品为主）。组合类产品主要管理保险公司资金、银行理财、公司机构等三方客户资金，托管行由保险资管或资金方指定，是可营销落地的托管业务。<br><br><b>我行价值</b><br>高效专业托管服务+撮合资金营运中心/宁银理财专户合作+推荐三方资金。<br><br><b>我方优势</b><br>①优质服务（100+人科技团队）；②撮合三方资金（行内：宁银理财+资金营运中心；行外：100+城农商行+30+中小保险公司委外）；③合作对公代销（优先上架配套专项营销经费）。<br><br><b>案例</b><br>撮合宁银理财、资金营运中心与太平洋资产、中邮资产、光大永明资产、长城财富资产达成多个摊余成本专户合作，落地规模超50亿，争取多个组合类产品托管反哺。" },
+  { id:"59", inst:"保险公司", dept:"债权投资部", kw:"保债合作切入保险资管产品托管", full:"<b>业务逻辑</b><br>非银融资撮合是我行特色业务，通过保债项目撮合带动保债、保险信托托管，按1:1以上反哺保险资管产品托管。<br><br><b>我行价值</b><br>推荐区域内优质保债、非标、ABS项目，作为客户开拓分行区域市场的首选合作银行。<br><br><b>我方优势</b><br>①高效撮合资产（推荐北上深、江浙等经营区域AAA/AA+优质主体保债项目+挖掘上市公司资本市场业务）；②专属服务（总行集中运营一站式服务）；③个性化服务（针对不同项目类型设计产品服务流程）。<br><br><b>案例</b><br>每年为各类保险资管推荐撮合项目50个以上规模超300亿，成为部分保险公司开拓核心区域的首选合作银行。" },
+  { id:"60", inst:"保险公司", dept:"资产证券化部", kw:"ABS业务资产推荐", full:"<b>业务逻辑</b><br>保登ABS（保险ABS）是保险资管作为受托人在中保登发行的证券化业务。我行与消金公司合作密切，可撮合推荐消金资产原始权益人合作发行保险ABS落地托管。后续ABS扩展到交易所后还可撮合更多原始权益人。<br><br><b>我行价值</b><br>撮合头部消金公司保险ABS合作+撮合北上深/江浙政府平台和头部企业ABS项目。<br><br><b>我方优势</b><br>①高效撮合资产（推荐供应链、不动产、保理、租赁、应收账户、Reits等资产+撮合头部消金公司）；②撮合资金方（宁银理财+资金营运中心+100+城农商行渠道）；③运营有保障（专属团队+双运营商双中心双活架构）。<br><br><b>案例</b><br>与泰康资产、华泰资产、大家资产、新华资产、平安资产等12家合作，落地保登ABS规模超600亿，底层含蚂蚁、腾讯、字节、美团等普惠消金贷款资产，行业排名靠前。" },
+  { id:"61", inst:"保险公司", dept:"中小保险公司资产管理部", kw:"为中小保险公司推荐OCI专户管理人", full:"<b>业务逻辑</b><br>中小保险公司缺乏权益资产投配能力，通常遴选保险资管公司设置以红利股票投资为主的OCI账户。推荐优质保险资管管理人+提供易托管委托人版，落地OCI账户托管。<br><br><b>我行价值</b><br>推荐优质OCI管理人+提供易托管委托人版服务。<br><br><b>我方优势</b><br>①推荐OCI专户优质管理人（人保资产、国寿资产、阳光资产、太平资产等头部保险资管）；②免费开放易托管委托人版（合同扫描件查看/下载、划款进度跟踪、账户交易明细/余额查询、数据订阅、消息通知、风险监控等）；③运营保障机制完善（专属团队+双运营商双中心双活架构）。" },
+  { id:"62", inst:"保险公司", dept:"市场渠道部", kw:"定制行内财富代销的商养产品", full:"<b>业务逻辑</b><br>商业养老金产品是养老保险公司专营产品（覆盖流动性管理、固收、混合、期限保本、目标日期等多类型）。我行代销商养产品规模近百亿银行渠道排名靠前，可通过定制商养产品落地托管。<br><br><b>营销对象</b><br>已发行商养的四家（国寿养老、太平养老、国民养老、人保养老）；拟发行的四家（泰康养老、平安养老、大家养老、新华养老）。<br><br><b>我行价值</b><br>协助客户进入财富代销产品库，优先上架配套专项营销活动放大规模。<br><br><b>我方优势</b><br>①销售支持（专项销售活动+联动城农商行/中小保险公司/互联网渠道联合代销）；②专属服务（总行集中运营一站式）；③运营保障（专属团队+双运营商双中心双活架构）。<br><br><b>案例</b><br>协助国寿养老推进商养产品准入代销，反哺互联网渠道代销商养产品托管（规模已达95亿）。还将落地太平资产、国民养老等定制商养产品托管。" }
+];
+
+const instSet = new Set(DATA.map(d => d.inst));
+const INSTS = [...instSet];
+const ICONS = {
+  '理财公司': { bg:'#007AFF', svg:'<path d="M4 21V9l8-6 8 6v12h-5v-7H9v7H4Z" stroke="none" fill="white"/><rect x="8" y="8" width="2" height="4" rx="0.5" fill="#007AFF"/><rect x="14" y="8" width="2" height="4" rx="0.5" fill="#007AFF"/>' },
+  '城农商行': { bg:'#30B0C7', svg:'<path d="M3 21h18v-2H3v2ZM12 3L2 10h3v9h5v-5h4v5h5v-9h3L12 3Z" stroke="none" fill="white"/><rect x="9" y="14" width="6" height="2" rx="1" fill="#30B0C7"/>' },
+  '基金公司': { bg:'#FF9500', svg:'<polyline points="3 17 8 12 13 15 18 8 21 10" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="17" r="1.2" fill="white"/><circle cx="18" cy="7" r="1.2" fill="white"/>' },
+  '证券公司': { bg:'#FF3B30', svg:'<polyline points="3 18 7 11 10 14 14 9 17 5 21 5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="18 9 21 5 17 5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' },
+  '私募基金': { bg:'#AF52DE', svg:'<rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="white" stroke-width="1.8"/><line x1="3" y1="11" x2="21" y2="11" stroke="white" stroke-width="1.8"/><line x1="12" y1="11" x2="12" y2="18" stroke="white" stroke-width="1.8"/>' },
+  '信托公司': { bg:'#5856D6', svg:'<circle cx="9" cy="9" r="4" fill="none" stroke="white" stroke-width="1.8"/><circle cx="15" cy="15" r="4" fill="none" stroke="white" stroke-width="1.8"/><circle cx="12" cy="12" r="2" fill="white"/>' },
+  '保险公司': { bg:'#34C759', svg:'<path d="M12 2L3 7v5c0 4.4 3.6 8 9 9 5.4-1 9-4.6 9-9V7l-9-5Z" fill="none" stroke="white" stroke-width="1.8"/><polyline points="7 12 11 16 17 9" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' }
+};
+
+let step = 1, selInst = null, selDept = null;
+
+function getDepts(inst) {
+  return [...new Set(DATA.filter(d => d.inst === inst).map(d => d.dept))];
+}
+function getTargets(inst, dept) {
+  return DATA.filter(d => d.inst === inst && d.dept === dept);
+}
+
+function render() {
+  const $ = id => document.getElementById(id);
+  const main = $('main');
+  $('step1').className = 'step' + (step === 1 ? ' active' : step > 1 ? ' done' : '');
+  $('step2').className = 'step' + (step === 2 ? ' active' : step > 2 ? ' done' : '');
+  $('step3').className = 'step' + (step === 3 ? ' active' : '');
+
+  let h = '';
+  if (step >= 1) {
+    h += '<div class="sec-title">选择机构类型</div>';
+    if (step === 1) {
+      h += '<div class="grid">';
+      for (const inst of INSTS) {
+        const n = DATA.filter(d => d.inst === inst).length;
+        h += '<div class="card' + (selInst === inst ? ' selected' : '') + '" onclick="selectInst(\'' + inst + '\')">';
+        var ico = ICONS[inst] || {bg:'#8E8E93',svg:'<circle cx="12" cy="12" r="9" fill="none" stroke="white" stroke-width="2"/>'};
+        h += '<div class="icon" style="background:' + ico.bg + '"><svg viewBox="0 0 24 24">' + ico.svg + '</svg></div>';
+        h += '<div class="label">' + inst + '</div>';
+        h += '<div class="count">' + n + '个靶点</div>';
+        h += '<div class="dept">' + getDepts(inst).length + '类部门</div></div>';
+      }
+      h += '</div>';
+    } else {
+      h += '<div class="result-badge">已选：' + selInst + ' · ' + getDepts(selInst).length + '类部门</div>';
+    }
+  }
+
+  if (step >= 2 && selInst) {
+    h += '<div class="sec-title">选择部门类型</div>';
+    const depts = getDepts(selInst);
+    if (step === 2) {
+      h += '<div class="grid col3">';
+      for (const d of depts) {
+        const n = getTargets(selInst, d).length;
+        h += '<div class="card' + (selDept === d ? ' selected' : '') + '" onclick="selectDept(\'' + d + '\')">';
+        h += '<div class="label">' + d + '</div>';
+        h += '<div class="count">' + n + '项</div></div>';
+      }
+      h += '</div>';
+    } else {
+      h += '<div class="result-badge">已选：' + selDept + ' · ' + getTargets(selInst, selDept).length + '个靶点</div>';
+    }
+  }
+
+  if (step >= 3 && selDept) {
+    h += '<div class="sec-title">营销靶点</div>';
+    h += '<div class="search-wrap"><span class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="16" y1="16" x2="21" y2="21"/></svg></span><input type="text" id="searchBox" placeholder="搜索关键词..." oninput="filterTargets()"></div>';
+    h += '<div class="target-list" id="targetList">';
+    for (const t of getTargets(selInst, selDept)) {
+      h += '<div class="target-item" data-id="' + t.id + '" onclick="toggleTarget(this)">';
+      h += '<div class="target-header"><span class="target-num">' + t.id + '</span>';
+      h += '<span class="target-kw">' + t.kw + '</span>';
+      h += '<span class="target-arrow">▼</span></div>';
+      h += '<div class="target-body"><div class="target-body-inner"><div class="dtext">' + t.full + '</div></div></div>';
+      h += '</div>';
+    }
+    h += '</div>';
+  }
+
+  if (step > 1) {
+    h += '<div class="bottom-nav">';
+    h += '<button class="btn btn-back" onclick="goBack()">← 上一步</button>';
+    h += '<button class="btn btn-home" onclick="goHome()">回首页</button>';
+    h += '</div>';
+  }
+
+  main.innerHTML = h;
+}
+
+function selectInst(inst) { selInst = inst; selDept = null; step = 2; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function selectDept(dept) { selDept = dept; step = 3; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+function toggleTarget(el) {
+  const was = el.classList.contains('expanded');
+  document.querySelectorAll('.target-item.expanded').forEach(e => e.classList.remove('expanded'));
+  if (!was) { el.classList.add('expanded'); el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+}
+
+function filterTargets() {
+  const q = document.getElementById('searchBox').value.toLowerCase();
+  document.querySelectorAll('.target-item').forEach(item => {
+    const kw = item.querySelector('.target-kw').textContent.toLowerCase();
+    const full = item.querySelector('.dtext').textContent.toLowerCase();
+    item.style.display = (!q || kw.includes(q) || full.includes(q)) ? '' : 'none';
+  });
+}
+
+function goBack() {
+  if (step === 3) { step = 2; selDept = null; }
+  else if (step === 2) { step = 1; selInst = null; }
+  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goHome() {
+  step = 1; selInst = null; selDept = null;
+  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+render();
+</script>
+</body>
+</html>
